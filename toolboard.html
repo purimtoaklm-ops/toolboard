@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12181B;
+    --surface:#1B2327;
+    --surface-2:#212B30;
+    --surface-3:#2B363C;
+    --line:#33403F;
+    --line-soft:#26312F;
+    --text:#ECEAE3;
+    --text-dim:#A8ADA7;
+    --text-faint:#6E7570;
+    --accent:#E3A23D;
+    --accent-text:#3A2A0C;
+    --teal:#4E9C8F;
+    --periwinkle:#8290C7;
+    --rose:#BE7D93;
+    --steel:#6F9BC2;
+    --mustard:#C9922E;
+    --olive:#8FAE72;
+    --lavender:#A480CF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--accent-text);}
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{max-width:1220px;margin:0 auto;padding:48px 32px 90px;}
+
+  header{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:24px;margin-bottom:40px;border-bottom:1px solid var(--line-soft);padding-bottom:26px;
+  }
+  .brand h1{
+    font-family:'Fraunces',serif;font-weight:500;font-size:38px;
+    letter-spacing:-0.01em;margin:0 0 8px;color:var(--text);
+  }
+  .brand p{margin:0;color:var(--text-dim);font-size:15px;max-width:500px;line-height:1.6;}
+  .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+  .count{font-size:13px;color:var(--text-faint);font-variant-numeric:tabular-nums;}
+
+  .controls{display:flex;gap:12px;margin-bottom:32px;align-items:center;}
+  .search{flex:1;position:relative;}
+  .search input{
+    width:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;font-size:14px;padding:12px 16px 12px 40px;border-radius:9px;
+    outline:none;transition:border-color .15s;
+  }
+  .search input:focus{border-color:var(--accent);}
+  .search input::placeholder{color:var(--text-faint);}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--text-faint);}
+  .add-btn{
+    background:var(--accent);color:var(--accent-text);border:none;font-family:inherit;
+    font-weight:500;font-size:14px;padding:12px 20px;border-radius:9px;cursor:pointer;
+    white-space:nowrap;transition:filter .15s, transform .1s;
+  }
+  .add-btn:hover{filter:brightness(1.08);}
+  .add-btn:active{transform:scale(.97);}
+
+  .layout{display:grid;grid-template-columns:196px 1fr;gap:40px;align-items:start;}
+
+  .rail{position:sticky;top:32px;display:flex;flex-direction:column;gap:2px;}
+  .rail-item{
+    display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;cursor:pointer;
+    font-size:13.5px;color:var(--text-dim);border-left:2px solid transparent;
+    transition:background .12s, color .12s;
+  }
+  .rail-item:hover{background:var(--surface);color:var(--text);}
+  .rail-item.active{color:var(--text);background:var(--surface);border-left-color:var(--dot);}
+  .rail-dot{width:7px;height:7px;border-radius:2px;background:var(--dot);flex-shrink:0;}
+  .rail-label{flex:1;}
+  .rail-n{font-size:11.5px;color:var(--text-faint);font-variant-numeric:tabular-nums;}
+
+  .section-title{font-size:12.5px;color:var(--text-faint);margin:0 0 14px;padding-top:2px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(252px, 1fr));gap:14px;margin-bottom:38px;}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;
+    padding:16px 16px 14px;position:relative;display:flex;flex-direction:column;gap:11px;
+    cursor:pointer;transition:transform .16s cubic-bezier(.2,.7,.3,1), border-color .16s, background .16s, box-shadow .16s;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:var(--card-accent, var(--line));
+    background:var(--surface-2);
+    box-shadow:0 10px 26px -14px rgba(0,0,0,.55);
+  }
+  .card:hover .card-arrow{transform:translate(2px,-2px);color:var(--card-accent, var(--text-dim));}
+  .card:hover .logo-wrap{transform:scale(1.04);}
+
+  .card-top{display:flex;align-items:center;gap:11px;}
+  .logo-wrap{
+    width:36px;height:36px;border-radius:9px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:600;transition:transform .16s;
+  }
+  .card-id-text{min-width:0;flex:1;}
+  .card-name{font-size:15px;font-weight:500;color:var(--text);line-height:1.3;}
+  .card-domain{font-size:11.5px;color:var(--text-faint);}
+  .pin-btn{background:none;border:none;cursor:pointer;padding:2px;color:var(--text-faint);display:flex;flex-shrink:0;transition:color .12s;}
+  .pin-btn:hover{color:var(--accent);}
+  .pin-btn svg{width:14px;height:14px;}
+  .pin-btn.pinned{color:var(--accent);}
+  .card-desc{font-size:13px;color:var(--text-dim);line-height:1.55;margin:0;}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1px;}
+  .card-tag{
+    font-size:10.5px;padding:3px 9px;border-radius:100px;white-space:nowrap;font-weight:500;
+  }
+  .card-arrow{color:var(--text-faint);display:flex;transition:transform .16s, color .16s;}
+  .card-arrow svg{width:13px;height:13px;}
+
+  .empty{color:var(--text-faint);font-size:14px;padding:40px 0;text-align:center;border:1px dashed var(--line);border-radius:10px;}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;}
+  .modal-bg.open{display:flex;}
+  .modal{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:26px;width:100%;max-width:420px;max-height:88vh;overflow:auto;}
+  .modal h2{font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin:0 0 18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:12.5px;color:var(--text-dim);margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%;background:var(--surface);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;font-size:13.5px;padding:9px 12px;border-radius:7px;outline:none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--accent);}
+  .field textarea{resize:vertical;min-height:52px;}
+  .field-error{color:#D9776B;font-size:12px;margin-top:5px;display:none;}
+  .field-error.show{display:block;}
+  .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+  .btn-secondary{background:transparent;border:1px solid var(--line);color:var(--text-dim);font-family:inherit;font-size:13.5px;padding:9px 16px;border-radius:7px;cursor:pointer;}
+  .btn-primary{background:var(--accent);color:var(--accent-text);border:none;font-family:inherit;font-weight:500;font-size:13.5px;padding:9px 16px;border-radius:7px;cursor:pointer;}
+
+  @media(max-width:760px){
+    .layout{grid-template-columns:1fr;}
+    .rail{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;}
+    .rail-item{border-left:none;border-bottom:2px solid transparent;}
+    .rail-item.active{border-bottom-color:var(--dot);}
+    header{flex-direction:column;align-items:flex-start;}
+    .header-right{align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <h1>เอเลี่ยน Ai</h1>
+      <p>All in Ai</p>
+    </div>
+    <div class="header-right">
+      <span class="count" id="count-label">0 รายการ</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="search-input" type="text" placeholder="">
+    </div>
+    <button class="add-btn" id="open-add">+ web</button>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" id="rail"></nav>
+    <div id="results"></div>
+  </div>
+
+</div>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal">
+    <h2>New Web</h2>
+    <div class="field">
+      <label for="f-name">ชื่อ</label>
+      <input id="f-name" type="text" placeholder="เช่น Claude">
+    </div>
+    <div class="field">
+      <label for="f-url">ลิงก์เว็บ</label>
+      <input id="f-url" type="text" placeholder="https://...">
+      <div class="field-error" id="err-url">ใส่ลิงก์ให้ถูกต้อง เช่น https://example.com</div>
+    </div>
+    <div class="field">
+      <label for="f-cat">หมวด</label>
+      <select id="f-cat"></select>
+    </div>
+    <div class="field">
+      <label for="f-desc">ใช้ทำอะไร (สั้นๆ)</label>
+      <textarea id="f-desc" placeholder="เช่น ช่วยเขียน คิด สรุป และตอบคำถาม"></textarea>
+      <div class="field-error" id="err-name">ใส่ชื่อและคำอธิบายก่อน</div>
+    </div>
+    <div class="field">
+      <label for="f-fit">เหมาะกับงานแบบไหน (ถ้ามี)</label>
+      <input id="f-fit" type="text" placeholder="เช่น ใช้ตอนต้องการร่างอีเมลหรือรายงาน">
+    </div>
+    <div class="field">
+      <label for="f-free">แบบฟรี (ถ้ามี)</label>
+      <input id="f-free" type="text" placeholder="เช่น ฟรี หรือ ฟรีมีจำกัด">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="cancel-add">ยกเลิก</button>
+      <button class="btn-primary" id="confirm-add">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  {id:'write', label:'เขียน / แชท', color:'var(--teal)', hex:'#4E9C8F'},
+  {id:'research', label:'หาข้อมูล / วิจัย', color:'var(--steel)', hex:'#6F9BC2'},
+  {id:'code', label:'เขียนโค้ด', color:'var(--periwinkle)', hex:'#8290C7'},
+  {id:'image', label:'รูปภาพ / ดีไซน์', color:'var(--rose)', hex:'#BE7D93'},
+  {id:'slides', label:'ทำสไลด์', color:'var(--olive)', hex:'#8FAE72'},
+  {id:'mindmap', label:'มายด์แมป / ไอเดีย', color:'var(--lavender)', hex:'#A480CF'},
+  {id:'work', label:'งานทั่วไป', color:'var(--mustard)', hex:'#C9922E'},
+];
+const catMap = Object.fromEntries(CATEGORIES.map(c=>[c.id,c]));
+
+const SEED_TOOLS = [
+  {id:'s1', name:'Claude', url:'https://claude.ai', category:'write', desc:'ผู้ช่วย AI สำหรับเขียน คิด วิเคราะห์ และคุยงานยาวๆ', fit:'ใช้ตอนต้องร่างข้อความ สรุปเอกสารยาว หรือคิดงานที่ต้องอธิบายละเอียด', free:'ฟรี (มีจำกัดต่อวัน)'},
+  {id:'s2', name:'ChatGPT', url:'https://chat.openai.com', category:'write', desc:'ผู้ช่วย AI สำหรับตอบคำถามและช่วยเขียนทั่วไป', fit:'ใช้เทียบคำตอบ หรือตอนอยากได้มุมมองอีกแบบ', free:'ฟรี (มีจำกัด)'},
+  {id:'s3', name:'Gemini', url:'https://gemini.google.com', category:'write', desc:'ผู้ช่วย AI จาก Google เชื่อมกับ Gmail และ Docs ได้', fit:'ใช้ตอนทำงานในระบบ Google อยู่แล้ว', free:'ฟรี'},
+  {id:'s4', name:'Microsoft Copilot', url:'https://copilot.microsoft.com', category:'write', desc:'ผู้ช่วย AI จาก Microsoft ใช้คู่กับ Word Excel ได้', fit:'ใช้ตอนทำงานในระบบ Office อยู่แล้ว', free:'ฟรี'},
+  {id:'s5', name:'Perplexity', url:'https://www.perplexity.ai', category:'research', desc:'ค้นข้อมูลพร้อมอ้างอิงแหล่งที่มาให้ทุกครั้ง', fit:'ใช้ตอนต้องการหาข้อมูลที่ต้องเช็กแหล่งอ้างอิง', free:'ฟรี (มีจำกัด)'},
+  {id:'s6', name:'NotebookLM', url:'https://notebooklm.google.com', category:'research', desc:'ป้อนเอกสารของตัวเองแล้วให้ AI สรุปหรือถามตอบจากเอกสารนั้น', fit:'ใช้ตอนอ่านรายงานหรือเปเปอร์ยาวๆ แล้วอยากให้สรุปให้', free:'ฟรี'},
+  {id:'s7', name:'GitHub Copilot', url:'https://github.com/features/copilot', category:'code', desc:'ช่วยเขียนโค้ดและแนะนำโค้ดต่อจากที่พิมพ์ในตัวแก้โค้ด', fit:'ใช้ตอนเขียนโปรเจกต์จริง ลดเวลาพิมพ์โค้ดซ้ำๆ', free:'ฟรีสำหรับนักเรียน/นักศึกษา'},
+  {id:'s8', name:'Cursor', url:'https://cursor.com', category:'code', desc:'โปรแกรมแก้โค้ดที่มี AI ช่วยเขียนและแก้บั๊กในตัว', fit:'ใช้แทนโปรแกรมแก้โค้ดปกติเมื่ออยากได้ AI ช่วยตลอดเวลา', free:'ฟรี (มีจำกัด)'},
+  {id:'s9', name:'Replit', url:'https://replit.com', category:'code', desc:'เขียนและรันโค้ดบนเว็บได้เลย มี AI ช่วยสร้างโปรเจกต์', fit:'ใช้ตอนอยากลองโค้ดเร็วๆ โดยไม่ต้องติดตั้งอะไร', free:'ฟรี'},
+  {id:'s10', name:'Leonardo AI', url:'https://leonardo.ai', category:'image', desc:'สร้างภาพจากคำบรรยายด้วย AI หลายสไตล์', fit:'ใช้ตอนต้องการภาพประกอบหรือไอเดียภาพ', free:'ฟรี (แจกเครดิตรายวัน)'},
+  {id:'s11', name:'Ideogram', url:'https://ideogram.ai', category:'image', desc:'สร้างภาพจาก AI เก่งเรื่องใส่ตัวอักษรในภาพ', fit:'ใช้ตอนต้องการภาพที่มีข้อความในภาพด้วย', free:'ฟรี (มีจำกัด)'},
+  {id:'s12', name:'Adobe Firefly', url:'https://firefly.adobe.com', category:'image', desc:'สร้างและแก้ไขภาพด้วย AI จาก Adobe', fit:'ใช้ตอนต้องการแก้ภาพหรือลบ/เติมส่วนของภาพ', free:'ฟรี (มีจำกัด)'},
+  {id:'s13', name:'Gamma', url:'https://gamma.app', category:'slides', desc:'พิมพ์หัวข้อแล้วให้ AI ออกแบบสไลด์ให้ทั้งชุด', fit:'ใช้ตอนต้องทำสไลด์นำเสนอเร็วๆ ไม่อยากจัดหน้าเอง', free:'ฟรี (มีจำกัด)'},
+  {id:'s14', name:'Canva', url:'https://canva.com', category:'slides', desc:'ทำสไลด์ โปสเตอร์ กราฟิก มีผู้ช่วย AI ในตัว', fit:'ใช้ตอนต้องการงานดีไซน์สวยๆ แบบลากวาง', free:'ฟรี'},
+  {id:'s15', name:'Whimsical', url:'https://whimsical.com', category:'mindmap', desc:'ทำมายด์แมป ผังงาน และไวร์เฟรม มี AI ช่วยร่างให้', fit:'ใช้ตอนต้องการเรียบเรียงความคิดเป็นภาพ', free:'ฟรี (มีจำกัด)'},
+  {id:'s16', name:'Miro', url:'https://miro.com', category:'mindmap', desc:'กระดานไวท์บอร์ดออนไลน์ มี AI ช่วยจัดกลุ่มไอเดีย', fit:'ใช้ตอนระดมความคิดร่วมกับคนอื่นเป็นทีม', free:'ฟรี (มีจำกัด)'},
+  {id:'s17', name:'Notion AI', url:'https://www.notion.so', category:'work', desc:'จดโน้ต จัดการงาน มีผู้ช่วย AI เขียน/สรุปในตัว', fit:'ใช้เก็บแผนงาน บันทึกความคืบหน้าโปรเจกต์', free:'ฟรี (AI มีจำกัด)'},
+  {id:'s18', name:'ClickUp', url:'https://clickup.com', category:'work', desc:'จัดการงานและโปรเจกต์ มี AI ช่วยสรุปงานให้', fit:'ใช้ตอนต้องติดตามงานหลายอย่างพร้อมกัน', free:'ฟรี'},
+  {id:'s19', name:'Otter.ai', url:'https://otter.ai', category:'work', desc:'ถอดเสียงประชุมเป็นข้อความและสรุปให้อัตโนมัติ', fit:'ใช้ตอนประชุมแล้วอยากได้สรุปโดยไม่ต้องจดเอง', free:'ฟรี (มีจำกัด)'},
+];
+
+let state = {tools: [...SEED_TOOLS], pinned: {}, activeCat: 'all', query: ''};
+
+async function loadState(){
+  try{
+    const res = await window.storage.get('toolboard_data');
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      if(parsed.tools) state.tools = parsed.tools;
+      if(parsed.pinned) state.pinned = parsed.pinned;
+    }
+  }catch(e){
+    console.log('no saved data yet, using defaults');
+  }
+  render();
+}
+
+async function saveState(){
+  try{
+    await window.storage.set('toolboard_data', JSON.stringify({tools: state.tools, pinned: state.pinned}));
+  }catch(e){
+    console.error('save failed', e);
+  }
+}
+
+function domainOf(url){
+  try{ return new URL(url).hostname.replace('www.',''); }
+  catch(e){ return url; }
+}
+
+function buildRail(){
+  const rail = document.getElementById('rail');
+  const counts = {};
+  state.tools.forEach(t=>{counts[t.category]=(counts[t.category]||0)+1;});
+  const total = state.tools.length;
+  let html = `<div class="rail-item ${state.activeCat==='all'?'active':''}" data-cat="all" style="--dot:var(--accent)">
+      <span class="rail-dot"></span><span class="rail-label">ทั้งหมด</span><span class="rail-n">${total}</span>
+    </div>`;
+  const pinnedCount = Object.keys(state.pinned).filter(id=>state.pinned[id]).length;
+  html += `<div class="rail-item ${state.activeCat==='pinned'?'active':''}" data-cat="pinned" style="--dot:var(--accent)">
+      <span class="rail-dot"></span><span class="rail-label">ปักหมุด</span><span class="rail-n">${pinnedCount}</span>
+    </div>`;
+  CATEGORIES.forEach(c=>{
+    html += `<div class="rail-item ${state.activeCat===c.id?'active':''}" data-cat="${c.id}" style="--dot:${c.color}">
+      <span class="rail-dot"></span><span class="rail-label">${c.label}</span><span class="rail-n">${counts[c.id]||0}</span>
+    </div>`;
+  });
+  rail.innerHTML = html;
+  rail.querySelectorAll('.rail-item').forEach(el=>{
+    el.addEventListener('click', ()=>{ state.activeCat = el.dataset.cat; render(); });
+  });
+}
+
+function matchesQuery(t, q){
+  if(!q) return true;
+  q = q.toLowerCase();
+  return t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || (t.fit||'').toLowerCase().includes(q);
+}
+
+function cardHtml(t){
+  const cat = catMap[t.category] || CATEGORIES[0];
+  const pinned = !!state.pinned[t.id];
+  const domain = domainOf(t.url);
+  const initials = t.name.trim().slice(0,2).toUpperCase();
+  return `<div class="card" data-url="${t.url}" style="--card-accent:${cat.hex}">
+    <div class="card-top">
+      <div class="logo-wrap" style="background:color-mix(in srgb, ${cat.hex} 20%, transparent); color:${cat.hex}">${initials}</div>
+      <div class="card-id-text">
+        <div class="card-name">${escapeHtml(t.name)}</div>
+        <div class="card-domain">${domain}</div>
+      </div>
+      <button class="pin-btn ${pinned?'pinned':''}" data-pin="${t.id}" aria-label="ปักหมุด" title="ปักหมุด">
+        <svg viewBox="0 0 24 24" fill="${pinned?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l1.5 6.5L20 10l-6.5 1.5L12 18l-1.5-6.5L4 10l6.5-1.5L12 2z"/></svg>
+      </button>
+    </div>
+    <p class="card-desc">${escapeHtml(t.desc)}</p>
+    <div class="card-foot">
+      <span class="card-tag" style="background:color-mix(in srgb, ${cat.hex} 20%, transparent); color:${cat.hex}">${cat.label}${t.free ? ' · ' + escapeHtml(t.free) : ''}</span>
+      <span class="card-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </span>
+    </div>
+  </div>`;
+}
+
+function escapeHtml(s){
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function render(){
+  buildRail();
+  const results = document.getElementById('results');
+  let list = state.tools.filter(t=>matchesQuery(t, state.query));
+  if(state.activeCat === 'pinned'){
+    list = list.filter(t=>state.pinned[t.id]);
+  } else if(state.activeCat !== 'all'){
+    list = list.filter(t=>t.category === state.activeCat);
+  }
+  document.getElementById('count-label').textContent = state.tools.length + ' รายการ';
+
+  if(list.length === 0){
+    results.innerHTML = `<div class="empty">ไม่พบเครื่องมือที่ตรงกับคำค้นหานี้</div>`;
+    return;
+  }
+
+  let html = '';
+  if(state.activeCat === 'all' && !state.query){
+    const pinnedList = list.filter(t=>state.pinned[t.id]);
+    if(pinnedList.length){
+      html += `<p class="section-title">ปักหมุดไว้</p><div class="grid">${pinnedList.map(cardHtml).join('')}</div>`;
+    }
+    html += `<p class="section-title">ทั้งหมด</p><div class="grid">${list.map(cardHtml).join('')}</div>`;
+  } else {
+    html += `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+  }
+  results.innerHTML = html;
+
+  results.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      if(e.target.closest('.pin-btn')) return;
+      window.open(card.dataset.url, '_blank', 'noopener');
+    });
+  });
+  results.querySelectorAll('.pin-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const id = btn.dataset.pin;
+      state.pinned[id] = !state.pinned[id];
+      saveState();
+      render();
+    });
+  });
+}
+
+document.getElementById('search-input').addEventListener('input', (e)=>{
+  state.query = e.target.value;
+  render();
+});
+
+const modalBg = document.getElementById('modal-bg');
+const catSelect = document.getElementById('f-cat');
+catSelect.innerHTML = CATEGORIES.map(c=>`<option value="${c.id}">${c.label}</option>`).join('');
+
+document.getElementById('open-add').addEventListener('click', ()=>{
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-url').value = '';
+  document.getElementById('f-desc').value = '';
+  document.getElementById('f-fit').value = '';
+  document.getElementById('f-free').value = '';
+  document.getElementById('err-url').classList.remove('show');
+  document.getElementById('err-name').classList.remove('show');
+  modalBg.classList.add('open');
+});
+document.getElementById('cancel-add').addEventListener('click', ()=>{
+  modalBg.classList.remove('open');
+});
+modalBg.addEventListener('click', (e)=>{
+  if(e.target === modalBg) modalBg.classList.remove('open');
+});
+
+document.getElementById('confirm-add').addEventListener('click', ()=>{
+  const name = document.getElementById('f-name').value.trim();
+  const url = document.getElementById('f-url').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const fit = document.getElementById('f-fit').value.trim();
+  const free = document.getElementById('f-free').value.trim();
+  const category = catSelect.value;
+
+  let valid = true;
+  if(!name || !desc){
+    document.getElementById('err-name').classList.add('show');
+    valid = false;
+  } else {
+    document.getElementById('err-name').classList.remove('show');
+  }
+  let fullUrl = url;
+  if(!/^https?:\/\//i.test(fullUrl) && fullUrl) fullUrl = 'https://' + fullUrl;
+  try{
+    new URL(fullUrl);
+    document.getElementById('err-url').classList.remove('show');
+  }catch(e){
+    document.getElementById('err-url').classList.add('show');
+    valid = false;
+  }
+  if(!valid) return;
+
+  state.tools.push({
+    id: 'c' + Date.now(),
+    name, url: fullUrl, category, desc, fit, free
+  });
+  saveState();
+  modalBg.classList.remove('open');
+  render();
+});
+
+loadState();
+</script>
+</body>
+</html>
